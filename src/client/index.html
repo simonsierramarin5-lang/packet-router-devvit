@@ -2,109 +2,122 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PACKET ROUTER — Daily Network Puzzle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HYPER DRIFT 3D — Daily WebGL Hover-Racer</title>
   <link rel="stylesheet" href="styles.css" />
-  <script type="module" src="app.js"></script>
+  <script type="module" src="drift-app.js"></script>
 </head>
 <body>
-  <main class="app-shell">
-    <header class="top-bar">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">⚡</div>
+  <main class="stage-root">
+    <!-- Real-Time WebGL 2.0 3D Viewport + Transparent 2D FX Overlay -->
+    <canvas id="gl-canvas" class="gl-canvas" aria-label="HYPER DRIFT 3D WebGL highway"></canvas>
+    <canvas id="fx-overlay" class="fx-overlay" aria-hidden="true"></canvas>
+
+    <!-- Minimal Floating Top Racing HUD -->
+    <header class="hud-top">
+      <div class="hud-brand">
+        <div class="brand-badge">3D</div>
         <div>
-          <h1>PACKET ROUTER</h1>
-          <div id="day-subtitle" class="brand-sub">DAILY #1</div>
+          <div class="brand-title-line">
+            <h1>HYPER DRIFT</h1>
+            <span id="course-tag" class="course-tag">DAILY #1</span>
+          </div>
+          <div id="track-subtitle" class="track-subtitle">SOLAR OVERDRIVE · 3D WEBGL</div>
         </div>
       </div>
-      <div class="top-actions">
-        <button id="btn-lb" class="icon-btn" type="button" title="Daily Leaderboard">🏆 Top</button>
-        <button id="btn-sound" class="icon-btn active" type="button" aria-label="Toggle sound">🔊</button>
+
+      <div class="hud-stats">
+        <div class="stat-chip">
+          <span class="stat-k">SCORE</span>
+          <strong id="hud-score" class="stat-v">0</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-k">KM/H</span>
+          <strong id="hud-speed" class="stat-v cyan">320</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-k">COMBO</span>
+          <strong id="hud-combo" class="stat-v gold">×1</strong>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-k">SHIELD</span>
+          <strong id="hud-shield" class="stat-v ok">ON</strong>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-lb" class="hud-btn" type="button" title="Daily Leaderboard">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span>Top</span>
+        </button>
+        <button id="btn-sound" class="hud-btn active" type="button" aria-label="Toggle audio">
+          <svg id="ico-on" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="ico-off" class="ico hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
       </div>
     </header>
 
-    <section class="hud-bar" aria-label="Game stats">
-      <div class="hud-card">
-        <span class="hud-label">Moves / Par</span>
-        <span id="hud-moves" class="hud-value">0 / 10</span>
-      </div>
-      <div class="hud-card">
-        <span class="hud-label">Relays</span>
-        <span id="hud-relays" class="hud-value lit">0 / 2 ★</span>
-      </div>
-      <div class="hud-card">
-        <span class="hud-label">Time</span>
-        <span id="hud-time" class="hud-value">0s</span>
-      </div>
-      <div class="hud-card">
-        <span class="hud-label">Streak</span>
-        <span id="hud-streak" class="hud-value">🔥 0</span>
-      </div>
-    </section>
-
-    <div class="mode-strip">
-      <div class="mode-tabs" role="tablist">
-        <button id="tab-daily" class="mode-tab active" type="button" role="tab">Daily Circuit</button>
-        <button id="tab-practice" class="mode-tab" type="button" role="tab">Practice</button>
-      </div>
-      <span>Route <strong>SRC → ★ → DST</strong></span>
+    <!-- Track Progress Bar -->
+    <div class="progress-track" aria-label="Race progress">
+      <div id="progress-fill" class="progress-fill"></div>
     </div>
 
-    <div class="board-wrap">
-      <div id="board-grid" class="board-grid" aria-label="6 by 6 Packet Router circuit board"></div>
+    <!-- Clean Non-Blocking Floating Launch Banner over Live 3D Cruise -->
+    <div id="start-banner" class="start-banner">
+      <span class="banner-kicker">BLENDER 5.2 MESHES · REAL-TIME WEBGL 3D</span>
+      <h2>HYPER DRIFT 3D</h2>
+      <p><strong>A / D</strong> or <strong>Drag</strong> to steer · <strong>Space</strong> to Jump · Chain Golden Turbo Gates</p>
+      <button id="btn-start-race" class="cta-btn cta-primary cta-launch" type="button">RACE TODAY'S 3D TRACK</button>
+    </div>
 
-      <!-- Quick Splash Onboarding -->
-      <div id="overlay-splash" class="overlay">
-        <div class="modal-card">
-          <h2>⚡ PACKET ROUTER</h2>
-          <p>Tap any unlocked conduit to rotate it 90°. Route live power from <strong>SRC</strong> through both <strong>★ Relays</strong> to <strong>DST</strong> in as few moves as possible. Everyone on Reddit plays the exact same daily circuit!</p>
-          <div class="legend-pills">
-            <span class="legend-pill">🟦 SRC Source</span>
-            <span class="legend-pill">🟨 ★ Required Relay</span>
-            <span class="legend-pill">🟩 DST Gateway</span>
-            <span class="legend-pill">🟥 FW Blocked</span>
-          </div>
-          <div class="modal-actions">
-            <button id="btn-start-play" class="btn btn-primary" type="button">PLAY TODAY'S CIRCUIT</button>
-          </div>
+    <!-- Floating Bottom Bar -->
+    <footer class="hud-bottom">
+      <div class="bottom-left">
+        <div class="seg-tabs" role="tablist">
+          <button id="tab-daily" class="seg-tab active" type="button" role="tab">Daily</button>
+          <button id="tab-practice" class="seg-tab" type="button" role="tab">Practice</button>
+        </div>
+        <div id="archive-bar" class="archive-bar">
+          <button id="btn-prev-day" class="mini-btn" type="button" aria-label="Previous day">◀</button>
+          <span id="archive-label" class="archive-label">TODAY</span>
+          <button id="btn-next-day" class="mini-btn" type="button" aria-label="Next day" disabled>▶</button>
         </div>
       </div>
 
-      <!-- Victory & Reddit Share Card -->
-      <div id="overlay-win" class="overlay hidden">
-        <div class="modal-card">
-          <h2>Circuit Connected!</h2>
-          <div id="win-stars" class="stars-row">★★★</div>
-          <p id="win-summary"></p>
-          <pre id="win-share-box" class="share-preview"></pre>
-          <p id="win-toast" class="toast" role="status"></p>
-          <div class="modal-actions">
-            <button id="btn-post-reddit" class="btn btn-reddit" type="button">💬 Post Grid to Reddit Comments</button>
-            <div class="modal-actions-row">
-              <button id="btn-copy-grid" class="btn" type="button">📋 Copy Grid</button>
-              <button id="btn-win-practice" class="btn btn-primary" type="button">⚡ Practice Run</button>
-            </div>
-            <button id="btn-close-win" class="btn" type="button">View Completed Circuit</button>
-          </div>
-        </div>
-      </div>
+      <button id="btn-jump-mobile" class="hud-btn jump-btn" type="button">JUMP (SPACE)</button>
+    </footer>
 
-      <!-- Daily Leaderboard Modal -->
-      <div id="overlay-lb" class="overlay hidden">
-        <div class="modal-card">
-          <h2>🏆 Daily Leaderboard</h2>
-          <p>Fastest &amp; cleanest routes for today's circuit on this subreddit.</p>
-          <ul id="lb-list" class="lb-list"></ul>
-          <div class="modal-actions">
-            <button id="btn-close-lb" class="btn btn-primary" type="button">Back to Board</button>
+    <!-- End-of-Run Telemetry Modal -->
+    <div id="modal-result" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <span id="res-kicker" class="modal-kicker">RUN COMPLETE</span>
+        <h2 id="res-title">FINISH LINE!</h2>
+        <div id="res-stars" class="sc-stars">★★★</div>
+        <p id="res-summary" class="sc-summary"></p>
+        <pre id="res-share" class="sc-share-box"></pre>
+        <p id="res-toast" class="sc-toast" role="status"></p>
+        <div class="modal-actions">
+          <button id="btn-post-reddit" class="cta-btn cta-reddit" type="button">Post Run to Reddit Comments</button>
+          <div class="modal-row-2">
+            <button id="btn-copy-res" class="cta-btn" type="button">Copy Result</button>
+            <button id="btn-retry" class="cta-btn cta-primary" type="button">Race Again (R)</button>
           </div>
+          <button id="btn-practice-next" class="cta-btn cta-ghost" type="button">New Practice Track</button>
         </div>
       </div>
     </div>
 
-    <div class="controls-row">
-      <button id="btn-hint" class="btn" type="button">💡 Hint</button>
-      <button id="btn-reset" class="btn" type="button">↺ Reset Board</button>
+    <!-- Daily Subreddit Leaderboard Modal -->
+    <div id="modal-lb" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <span class="modal-kicker">SUBREDDIT STANDINGS</span>
+        <h2>Daily 3D Leaderboard</h2>
+        <p class="sc-summary">Top daily 3D hover-racer finishes on this subreddit.</p>
+        <ul id="lb-list" class="lb-list"></ul>
+        <div class="modal-actions">
+          <button id="btn-close-lb" class="cta-btn cta-primary" type="button">Back to Track</button>
+        </div>
+      </div>
     </div>
   </main>
 </body>

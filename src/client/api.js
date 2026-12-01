@@ -1,5 +1,5 @@
 // Devvit Web API client with graceful localStorage fallback for local preview
-import { getUtcDateKey } from "./engine.js";
+import { getUtcDateKey } from "./drift-engine.js";
 
 const LOCAL_STATS_KEY = "packet_router_local_stats_v1";
 
