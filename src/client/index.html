@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PACKET ROUTER — Daily Network Puzzle</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚡</div>
+        <div>
+          <h1>PACKET ROUTER</h1>
+          <div id="day-subtitle" class="brand-sub">DAILY #1</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-lb" class="icon-btn" type="button" title="Daily Leaderboard">🏆 Top</button>
+        <button id="btn-sound" class="icon-btn active" type="button" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <section class="hud-bar" aria-label="Game stats">
+      <div class="hud-card">
+        <span class="hud-label">Moves / Par</span>
+        <span id="hud-moves" class="hud-value">0 / 10</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Relays</span>
+        <span id="hud-relays" class="hud-value lit">0 / 2 ★</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Time</span>
+        <span id="hud-time" class="hud-value">0s</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Streak</span>
+        <span id="hud-streak" class="hud-value">🔥 0</span>
+      </div>
+    </section>
+
+    <div class="mode-strip">
+      <div class="mode-tabs" role="tablist">
+        <button id="tab-daily" class="mode-tab active" type="button" role="tab">Daily Circuit</button>
+        <button id="tab-practice" class="mode-tab" type="button" role="tab">Practice</button>
+      </div>
+      <span>Route <strong>SRC → ★ → DST</strong></span>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board-grid" class="board-grid" aria-label="6 by 6 Packet Router circuit board"></div>
+
+      <!-- Quick Splash Onboarding -->
+      <div id="overlay-splash" class="overlay">
+        <div class="modal-card">
+          <h2>⚡ PACKET ROUTER</h2>
+          <p>Tap any unlocked conduit to rotate it 90°. Route live power from <strong>SRC</strong> through both <strong>★ Relays</strong> to <strong>DST</strong> in as few moves as possible. Everyone on Reddit plays the exact same daily circuit!</p>
+          <div class="legend-pills">
+            <span class="legend-pill">🟦 SRC Source</span>
+            <span class="legend-pill">🟨 ★ Required Relay</span>
+            <span class="legend-pill">🟩 DST Gateway</span>
+            <span class="legend-pill">🟥 FW Blocked</span>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-start-play" class="btn btn-primary" type="button">PLAY TODAY'S CIRCUIT</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory & Reddit Share Card -->
+      <div id="overlay-win" class="overlay hidden">
+        <div class="modal-card">
+          <h2>Circuit Connected!</h2>
+          <div id="win-stars" class="stars-row">★★★</div>
+          <p id="win-summary"></p>
+          <pre id="win-share-box" class="share-preview"></pre>
+          <p id="win-toast" class="toast" role="status"></p>
+          <div class="modal-actions">
+            <button id="btn-post-reddit" class="btn btn-reddit" type="button">💬 Post Grid to Reddit Comments</button>
+            <div class="modal-actions-row">
+              <button id="btn-copy-grid" class="btn" type="button">📋 Copy Grid</button>
+              <button id="btn-win-practice" class="btn btn-primary" type="button">⚡ Practice Run</button>
+            </div>
+            <button id="btn-close-win" class="btn" type="button">View Completed Circuit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Leaderboard Modal -->
+      <div id="overlay-lb" class="overlay hidden">
+        <div class="modal-card">
+          <h2>🏆 Daily Leaderboard</h2>
+          <p>Fastest &amp; cleanest routes for today's circuit on this subreddit.</p>
+          <ul id="lb-list" class="lb-list"></ul>
+          <div class="modal-actions">
+            <button id="btn-close-lb" class="btn btn-primary" type="button">Back to Board</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <button id="btn-hint" class="btn" type="button">💡 Hint</button>
+      <button id="btn-reset" class="btn" type="button">↺ Reset Board</button>
+    </div>
+  </main>
+</body>
+</html>
