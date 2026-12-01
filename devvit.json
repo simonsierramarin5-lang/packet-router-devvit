@@ -1,11 +1,13 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "packet-router-daily",
+  "name": "packetrouter-gg",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
       "default": {
-        "entry": "index.html"
+        "entry": "index.html",
+        "height": "tall",
+        "inline": true
       }
     }
   },
@@ -25,8 +27,8 @@
   "menu": {
     "items": [
       {
-        "label": "Create PACKET ROUTER Daily Post",
-        "description": "Publish today's PACKET ROUTER interactive puzzle post",
+        "label": "Create HYPER DRIFT 3D Daily Post",
+        "description": "Publish today's HYPER DRIFT 3D WebGL hover-racer interactive post",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
@@ -35,5 +37,8 @@
   },
   "triggers": {
     "onAppInstall": "/internal/on-app-install"
+  },
+  "dev": {
+    "subreddit": "packetrouter_demo"
   }
 }
