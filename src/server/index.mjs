@@ -80,7 +80,7 @@ async function createDailyCircuitPost() {
   const today = new Date().toISOString().slice(0, 10);
   return reddit.submitCustomPost({
     subredditName,
-    title: `⚡ PACKET ROUTER — Daily Circuit Puzzle (${today})`,
+    title: `🏎️ HYPER DRIFT 3D — Daily WebGL Hover-Racer (${today})`,
     entry: "default"
   });
 }

@@ -161,6 +161,6 @@ export async function claimShareCommentSlot(redis, rawUsername, rawDateKey, post
 export function sanitizeShareText(raw) {
   if (typeof raw !== "string") return "";
   const cleaned = raw.trim().slice(0, 600);
-  if (!cleaned.startsWith("PACKET ROUTER")) return "";
+  if (!/^(🏎️\s*|🚀\s*)?(HYPER DRIFT|ORBIT SHOT|PACKET ROUTER)/.test(cleaned)) return "";
   return cleaned;
 }
